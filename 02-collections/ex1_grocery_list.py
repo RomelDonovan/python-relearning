@@ -22,6 +22,14 @@ while response != "4" or response != "4":
             else:
                 new_response = input(option)
                 response = new_response
+    elif response == "2":
+        print(grocery_list)
+        item_remove = input("Which item would you like to remove? \n")
+        print(item_remove)
+        grocery_list.remove(item_remove)
+        print(grocery_list)
+        new_response = input(option)
+        response = new_response
     else:
         break
 print(grocery_list)
