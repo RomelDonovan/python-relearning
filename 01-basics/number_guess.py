@@ -3,29 +3,26 @@ import random
 
 number = random.randint(1, 100)
 guess_counter = 0
-print(number)
-print("I'm thinking of a number between 1 to 100")
-guess = int(input("What number am I thinking of? "))
-guess_counter += 1
+print("I'm thinking of a number between 1 and 100")
 
-if guess == number:
-    print(f" Congrats! you got the number that I was thinking of in {guess_counter} guess")
+while True:
+    try:
+        guess = int(input("What number am I thinking of?\n"))
+        if guess > 100 or guess < 1:
+            print("Numbers between 1 and 100 only")
+            continue
 
-else:
-    while guess != number:
+        guess_counter += 1
         if guess > number:
-            print(guess_counter)
-            guess = int(input("lower, try again "))
-            guess_counter += 1
-            # print(number)
-            # print(guess_counter)
-        if guess < number:
-            print(guess_counter)
-            guess = int(input("higher, try again "))
-            guess_counter += 1
-            # print(number)
-            # print(guess_counter)
-        if guess == number:
-            print(f" Congrats! you got the number that I was thinking of in {guess_counter} guesses")
-    else:
-        print("Good game!")
+            print("Lower, try again")
+        elif guess < number:
+            print("Higher, try again")
+        else:
+            if guess_counter == 1:
+                word = "guess"
+            else:
+                word = "guesses"
+            print(f"Congrats! You got it in {guess_counter} {word}")
+            break
+    except ValueError:
+        print("Please input a whole number")
