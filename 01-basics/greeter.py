@@ -1,5 +1,6 @@
 from datetime import date
 
+
 today = date.today()
 name = input("What is your name?\n")
 while True:

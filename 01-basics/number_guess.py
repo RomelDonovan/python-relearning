@@ -1,4 +1,6 @@
 import random
+
+
 number = random.randint(1, 100)
 guess_counter = 0
 print(number)
